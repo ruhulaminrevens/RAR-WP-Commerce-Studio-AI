@@ -8,7 +8,7 @@ RAR WP Commerce Studio AI and RAR Inbox AI Assist are now one plugin, **RAR Comm
 
 ### Added
 - **Inbox AI** as a built-in module (`rar-wp-commerce-studio-ai/inbox`) with its full commit history. Tables, settings, API keys, permissions, tokens and the REST namespace `rar-iaa/v1` are unchanged, so the Chrome extension needs no update.
-- Inbox AI link in the Commerce Studio sidebar and on the Plugins screen. Staff who may only use Inbox AI still see only that menu.
+- Inbox AI link in the Commerce Studio sidebar. Staff who may only use Inbox AI still see only that menu.
 - The Chrome extension, its documents and tests live in `inbox-ai/`. Each release now also carries the extension ZIP.
 
 ### Hand-over from the separate plugin

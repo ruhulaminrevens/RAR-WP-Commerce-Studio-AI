@@ -138,6 +138,10 @@ $err = $wpdb->get_row( 'SELECT * FROM ' . RarIaa\Db::t( 'draft_log' ) . " WHERE 
 t_eq( 'PROVIDER_ERROR', $err->error_code, 'provider error logged' );
 
 // Limits.
+// The window is one clock minute: do not let the two calls fall on either side of it.
+if ( (int) gmdate( 's' ) > 50 ) {
+	sleep( 61 - (int) gmdate( 's' ) );
+}
 RarIaa\Settings::update( array( 'per_minute' => 1 ) );
 $wpdb->query( 'DELETE FROM ' . RarIaa\Db::t( 'rate_buckets' ) );
 $draft();
