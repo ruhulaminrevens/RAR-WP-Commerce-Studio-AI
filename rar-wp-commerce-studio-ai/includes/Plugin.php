@@ -206,6 +206,9 @@ final class Plugin {
 		if ( current_user_can( 'manage_options' ) ) {
 			$links['rar_studio_settings'] = '<a href="' . esc_url( Util::page_url( 'settings' ) ) . '">' . esc_html__( 'Settings', 'rar-wp-commerce-studio-ai' ) . '</a>';
 		}
+		if ( Inbox::can_use() ) {
+			$links['rar_studio_inbox'] = '<a href="' . esc_url( admin_url( 'admin.php?page=rar-iaa' ) ) . '">' . esc_html__( 'Inbox AI', 'rar-wp-commerce-studio-ai' ) . '</a>';
+		}
 		return array_merge( $links, $actions );
 	}
 

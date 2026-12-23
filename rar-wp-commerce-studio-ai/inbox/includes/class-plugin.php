@@ -21,7 +21,6 @@ class Plugin {
 		if ( is_admin() ) {
 			Admin\Menu::register();
 			Admin\Actions::register();
-			add_filter( 'plugin_action_links_' . plugin_basename( RAR_IAA_FILE ), array( Admin\Menu::class, 'action_links' ) );
 		}
 	}
 }

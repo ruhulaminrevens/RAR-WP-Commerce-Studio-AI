@@ -17,8 +17,9 @@ for name, value in re.findall(r'(--iaa-[a-z0-9-]+)\s*:\s*([^;]+);', tokens_css):
     light.setdefault(name, value.strip())
 literal = re.compile(r'#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(')
 errors = []
-for rel in ('extension/sidepanel/panel.css', 'plugin/rar-inbox-ai-assist/assets/admin.css'):
-    text = (root / rel).read_text(encoding='utf-8')
+for rel, path in (('extension/sidepanel/panel.css', root / 'extension/sidepanel/panel.css'),
+                  ('inbox/assets/admin.css', root.parent / 'rar-wp-commerce-studio-ai/inbox/assets/admin.css')):
+    text = path.read_text(encoding='utf-8')
     for n, line in enumerate(text.splitlines(), 1):
         line = re.sub(r'/\*.*?\*/', '', line)
         decl = re.match(r'\s*(--iaa-[a-z0-9-]+)\s*:\s*([^;]+);', line)

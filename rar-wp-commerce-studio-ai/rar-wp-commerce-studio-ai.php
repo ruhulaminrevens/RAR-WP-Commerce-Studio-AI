@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       RAR WP Commerce Studio AI
+ * Plugin Name:       RAR Commerce AI
  * Plugin URI:        https://github.com/ruhulaminrevens/RAR-WP-Commerce-Studio-AI
- * Description:       Free-first AI studio for WooCommerce and WordPress: product content, SEO, image standardisation, bulk workflows and optional GPT / Gemini / Claude APIs (OFF by default). Every change is previewed, approved and reversible.
- * Version:           1.0.0
+ * Description:       Commerce Studio (product content, SEO, images, bulk work) and Inbox AI (fact-checked reply suggestions for Meta inbox staff) in one plugin. Every change and reply is reviewed by a person first.
+ * Version:           2.0.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            RAR
@@ -13,7 +13,7 @@
  * Text Domain:       rar-wp-commerce-studio-ai
  * Domain Path:       /languages
  * WC requires at least: 8.0
- * WC tested up to:   11.2
+ * WC tested up to:   11.4
  *
  * @package RarStudio
  */
@@ -24,7 +24,7 @@ if ( defined( 'RAR_STUDIO_VERSION' ) ) {
 	return;
 }
 
-define( 'RAR_STUDIO_VERSION', '1.0.0' );
+define( 'RAR_STUDIO_VERSION', '2.0.0' );
 define( 'RAR_STUDIO_DB_VERSION', '1.0.0' );
 define( 'RAR_STUDIO_FILE', __FILE__ );
 define( 'RAR_STUDIO_DIR', plugin_dir_path( __FILE__ ) );
@@ -35,6 +35,8 @@ require_once RAR_STUDIO_DIR . 'includes/autoload.php';
 
 register_activation_hook( __FILE__, array( 'RarStudio\\Installer', 'activate' ) );
 register_deactivation_hook( __FILE__, array( 'RarStudio\\Installer', 'deactivate' ) );
+register_activation_hook( __FILE__, array( 'RarStudio\\Inbox', 'activate' ) );
+register_deactivation_hook( __FILE__, array( 'RarStudio\\Inbox', 'deactivate' ) );
 
 /*
  * WooCommerce feature compatibility. The plugin never reads or writes orders,
@@ -56,4 +58,5 @@ add_action(
  */
 if ( ! ( defined( 'RAR_STUDIO_DISABLE' ) && RAR_STUDIO_DISABLE ) ) {
 	add_action( 'plugins_loaded', array( 'RarStudio\\Plugin', 'boot' ) );
+	add_action( 'plugins_loaded', array( 'RarStudio\\Inbox', 'boot' ) );
 }

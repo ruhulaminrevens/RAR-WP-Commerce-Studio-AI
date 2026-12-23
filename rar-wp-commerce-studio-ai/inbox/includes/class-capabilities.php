@@ -56,6 +56,9 @@ class Capabilities {
 	}
 
 	public static function remove_all() {
+		if ( Installer::is_old_plugin_uninstall() ) {
+			return;
+		}
 		foreach ( wp_roles()->role_objects as $role ) {
 			foreach ( self::all() as $cap ) {
 				$role->remove_cap( $cap );

@@ -406,7 +406,7 @@ try {
 		}
 		// Plugins screen: "Dashboard | Settings" next to Deactivate.
 		await admin.goto( `${ seed.siteurl }/wp-admin/plugins.php`, { waitUntil: 'networkidle0' } );
-		const links = await admin.evaluate( () => [ ...document.querySelectorAll( 'tr[data-slug="rar-inbox-ai-assist"] .row-actions a' ) ].map( ( a ) => a.textContent.trim() ) );
+		const links = await admin.evaluate( () => [ ...document.querySelectorAll( 'tr[data-plugin="rar-wp-commerce-studio-ai/rar-wp-commerce-studio-ai.php"] .row-actions a' ) ].map( ( a ) => a.textContent.trim() ) );
 		assert.deepEqual( links.slice( 0, 2 ), [ 'Dashboard', 'Settings' ], 'plugin action links: ' + links.join( ' | ' ) );
 		if ( process.env.IAA_E2E_SHOTS ) {
 			for ( const [ name, slug ] of [ [ 'overview', 'rar-iaa' ], [ 'products', 'rar-iaa-prices' ], [ 'linked', 'rar-iaa-prices&tab=products' ], [ 'settings', 'rar-iaa-settings' ] ] ) {

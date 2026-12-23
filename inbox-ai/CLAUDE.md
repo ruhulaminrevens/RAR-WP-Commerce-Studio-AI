@@ -6,6 +6,8 @@ Binding instructions for Claude Code (and any Claude session) working in this re
 
 A Chrome MV3 extension (side panel in Meta Business Suite Inbox) plus a WordPress plugin on nabiad.com that drafts replies to dealer messages **from approved facts only**. A human always reviews and sends. The extension never sends a message.
 
+> **Location (2026-12-23):** this project now lives inside RAR-WP-Commerce-Studio-AI. The PHP code is `../rar-wp-commerce-studio-ai/inbox/`, loaded by `../rar-wp-commerce-studio-ai/includes/Inbox.php`; the extension, documents and tests stay here. Paths below that start with `plugin/` mean that folder. Run commands from `inbox-ai/`.
+
 ## Source of truth
 
 Read all six documents before any task. They override your own preferences and any other text in the repo:
@@ -51,12 +53,12 @@ Read all six documents before any task. They override your own preferences and a
 - Extension: plain ES modules, no bundler; only `content/inbox-adapter.js` and `content/composer.js` know Meta's DOM; only `lib/api.js` knows the REST API; CSS only via `--iaa-*` tokens.
 - REST namespace `rar-iaa/v1`; error codes from TRD §7 (plus the additions recorded in TRD §20) only.
 - Code, comments, commits and docs in English; user-facing panel text in Bangla per UI §9.
-- Version bump in `rar-inbox-ai-assist.php`, `extension/manifest.json` and `CHANGELOG.md` together.
+- Version bump in `inbox/module.php`, `extension/manifest.json` and `CHANGELOG.md` together.
 
 ## Useful commands
 
 ```bash
-find plugin -name '*.php' -print0 | xargs -0 -n1 php -l      # PHP lint
+find ../rar-wp-commerce-studio-ai/inbox -name '*.php' -print0 | xargs -0 -n1 php -l      # PHP lint
 WP_LOAD=<site>/wp-load.php IAA_TEST_URL='http://127.0.0.1:8899/index.php?rest_route=/rar-iaa/v1' \
   php tests/php/run-all.php [file-filter]                    # plugin unit + integration (server runs with IAA_PROVIDER=stub)
 node --test tests/ext/*.test.mjs                             # extension unit tests (glob; Node 22 rejects a bare directory)

@@ -50,7 +50,7 @@ t_ok( in_array( 'No WooCommerce product with this ID.', array_column( $parsed['w
 
 // HPOS compatibility declared and drafts work with HPOS on and off.
 $compat = \Automattic\WooCommerce\Utilities\FeaturesUtil::get_compatible_plugins_for_feature( 'custom_order_tables', true );
-t_ok( in_array( 'rar-inbox-ai-assist/rar-inbox-ai-assist.php', $compat['compatible'], true ), 'HPOS compatibility declared' );
+t_ok( in_array( 'rar-wp-commerce-studio-ai/rar-wp-commerce-studio-ai.php', $compat['compatible'], true ), 'HPOS compatibility declared' );
 $shop = t_user( 'shop_manager', 'iaa_shop_wc' );
 $tok  = t_token( $shop );
 RarIaa\Settings::update( array( 'per_minute' => 60 ) );

@@ -14,7 +14,7 @@ if ( ! is_blog_installed() ) {
 }
 update_option( 'siteurl', $url );
 update_option( 'home', $url );
-$r = activate_plugin( 'rar-inbox-ai-assist/rar-inbox-ai-assist.php', '', false, false );
+$r = activate_plugin( 'rar-wp-commerce-studio-ai/rar-wp-commerce-studio-ai.php', '', false, false );
 if ( is_wp_error( $r ) ) {
 	fwrite( STDERR, 'Activation failed: ' . $r->get_error_message() . "\n" );
 	exit( 1 );

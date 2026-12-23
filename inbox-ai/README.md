@@ -2,16 +2,19 @@
 
 # RAR Inbox AI Assist
 
+> **Moved:** the WordPress side is now the Inbox AI module of [RAR Commerce AI](../README.md) (`rar-wp-commerce-studio-ai/inbox`). This folder holds the Chrome extension, documents and tests. Where older text says to install the separate `rar-inbox-ai-assist` plugin, install RAR Commerce AI instead.
+
+
 **AI-assisted customer replies — powered by your business facts, approved by your team.**
 
 A Chrome extension and WordPress plugin for preparing professional replies in Meta Business Suite.
 
 [![Version](https://img.shields.io/badge/version-1.0.0-2563eb?style=flat-square)](https://github.com/ruhulaminrevens/RAR-Inbox-AI-Assist/releases/tag/v1.0.0)
 [![Release](https://img.shields.io/badge/stage-pre--release-f59e0b?style=flat-square)](docs/PRODUCTION_READINESS.md)
-[![CI](https://github.com/ruhulaminrevens/RAR-Inbox-AI-Assist/actions/workflows/ci.yml/badge.svg)](https://github.com/ruhulaminrevens/RAR-Inbox-AI-Assist/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-GPL--2.0--or--later-64748b?style=flat-square)](plugin/rar-inbox-ai-assist/rar-inbox-ai-assist.php)
+[![CI](https://github.com/ruhulaminrevens/RAR-WP-Commerce-Studio-AI/actions/workflows/inbox-ci.yml/badge.svg)](https://github.com/ruhulaminrevens/RAR-WP-Commerce-Studio-AI/actions/workflows/inbox-ci.yml)
+[![License](https://img.shields.io/badge/license-GPL--2.0--or--later-64748b?style=flat-square)](../rar-wp-commerce-studio-ai/inbox/module.php)
 
-[**Download WordPress Plugin**](https://github.com/ruhulaminrevens/RAR-Inbox-AI-Assist/releases/download/v1.0.0/rar-inbox-ai-assist-1.0.0.zip) &nbsp;·&nbsp; [**Download Chrome Extension**](https://github.com/ruhulaminrevens/RAR-Inbox-AI-Assist/releases/download/v1.0.0/rar-inbox-ai-assist-extension-1.0.0.zip) &nbsp;·&nbsp; [**Installation Guide**](docs/INSTALL.md)
+[**Download WordPress Plugin**](https://github.com/ruhulaminrevens/RAR-WP-Commerce-Studio-AI/releases/latest/download/rar-wp-commerce-studio-ai.zip) &nbsp;·&nbsp; [**Download Chrome Extension**](https://github.com/ruhulaminrevens/RAR-WP-Commerce-Studio-AI/releases/latest/download/rar-inbox-ai-assist-extension-1.0.0.zip) &nbsp;·&nbsp; [**Installation Guide**](docs/INSTALL.md)
 
 </div>
 
@@ -26,9 +29,9 @@ A Chrome extension and WordPress plugin for preparing professional replies in Me
 
 | Package | Direct download | Installation |
 |:--|:--|:--|
-| **WordPress Plugin** | [**Download Plugin ZIP**](https://github.com/ruhulaminrevens/RAR-Inbox-AI-Assist/releases/download/v1.0.0/rar-inbox-ai-assist-1.0.0.zip) | WordPress → Plugins → Add New → Upload Plugin |
-| **Chrome Extension** | [**Download Extension ZIP**](https://github.com/ruhulaminrevens/RAR-Inbox-AI-Assist/releases/download/v1.0.0/rar-inbox-ai-assist-extension-1.0.0.zip) | Extract ZIP → `chrome://extensions` → Developer mode → Load unpacked |
-| **SHA-256 checksums** | [Download SHA256SUMS](https://github.com/ruhulaminrevens/RAR-Inbox-AI-Assist/releases/download/v1.0.0/SHA256SUMS) | Verify both packages before installing |
+| **WordPress Plugin** | [**Download Plugin ZIP**](https://github.com/ruhulaminrevens/RAR-WP-Commerce-Studio-AI/releases/latest/download/rar-wp-commerce-studio-ai.zip) | WordPress → Plugins → Add New → Upload Plugin |
+| **Chrome Extension** | [**Download Extension ZIP**](https://github.com/ruhulaminrevens/RAR-WP-Commerce-Studio-AI/releases/latest/download/rar-inbox-ai-assist-extension-1.0.0.zip) | Extract ZIP → `chrome://extensions` → Developer mode → Load unpacked |
+| **SHA-256 checksums** | [Download SHA256SUMS](https://github.com/ruhulaminrevens/RAR-WP-Commerce-Studio-AI/releases/latest/download/rar-wp-commerce-studio-ai.zip.sha256) | Verify both packages before installing |
 
 [**View v1.0.0 Release**](https://github.com/ruhulaminrevens/RAR-Inbox-AI-Assist/releases/tag/v1.0.0) · [All versions & release history](https://github.com/ruhulaminrevens/RAR-Inbox-AI-Assist/releases) · [Download source code (not installable)](https://github.com/ruhulaminrevens/RAR-Inbox-AI-Assist/archive/refs/heads/main.zip)
 
@@ -55,11 +58,11 @@ By default, the extension uses **selected or pasted text** and Copy. Automated l
 
 ## Quick installation
 
-1. **WordPress:** Back up your site. Upload the [plugin ZIP](https://github.com/ruhulaminrevens/RAR-Inbox-AI-Assist/releases/download/v1.0.0/rar-inbox-ai-assist-1.0.0.zip) to *Plugins → Add New → Upload Plugin* and activate it.
+1. **WordPress:** Back up your site. Upload the [plugin ZIP](https://github.com/ruhulaminrevens/RAR-WP-Commerce-Studio-AI/releases/latest/download/rar-wp-commerce-studio-ai.zip) to *Plugins → Add New → Upload Plugin* and activate it.
 2. **AI provider:** In *Inbox AI Assist → Settings → AI providers*, configure Gemini, Groq/OpenAI-compatible, Anthropic or OpenAI. Test the connection and set appropriate rate/budget limits.
 3. **Business knowledge:** Add and approve FAQs, policies and contact information. If WooCommerce is installed, use *Products & prices → Sync now* to enable approved product facts and pricing.
 4. **Staff token:** Create a separate token for each staff member under *Inbox AI Assist → Access tokens*.
-5. **Chrome:** Extract the [extension ZIP](https://github.com/ruhulaminrevens/RAR-Inbox-AI-Assist/releases/download/v1.0.0/rar-inbox-ai-assist-extension-1.0.0.zip); open `chrome://extensions`, enable Developer mode and select **Load unpacked**. Open Meta Business Suite and connect the side panel using your WordPress address and staff token.
+5. **Chrome:** Extract the [extension ZIP](https://github.com/ruhulaminrevens/RAR-WP-Commerce-Studio-AI/releases/latest/download/rar-inbox-ai-assist-extension-1.0.0.zip); open `chrome://extensions`, enable Developer mode and select **Load unpacked**. Open Meta Business Suite and connect the side panel using your WordPress address and staff token.
 6. **First test:** Select or paste a customer message, generate three suggestions, edit a selected reply, Copy and review it before manually pressing Send.
 
 **Full instructions:** [Installation & troubleshooting](docs/INSTALL.md) · [Production checklist](docs/PRODUCTION_READINESS.md)
@@ -86,8 +89,8 @@ These safeguards reduce risk but **do not guarantee perfect answers**. Staff mus
 
 | Check | Status |
 |:--|:--|
-| PHP/WordPress plugin tests, WooCommerce compatibility | [Automated CI passing](https://github.com/ruhulaminrevens/RAR-Inbox-AI-Assist/actions/workflows/ci.yml) |
-| Extension unit tests and mock-inbox E2E tests | [Automated CI passing](https://github.com/ruhulaminrevens/RAR-Inbox-AI-Assist/actions/workflows/ci.yml) |
+| PHP/WordPress plugin tests, WooCommerce compatibility | [Automated CI passing](https://github.com/ruhulaminrevens/RAR-WP-Commerce-Studio-AI/actions/workflows/inbox-ci.yml) |
+| Extension unit tests and mock-inbox E2E tests | [Automated CI passing](https://github.com/ruhulaminrevens/RAR-WP-Commerce-Studio-AI/actions/workflows/inbox-ci.yml) |
 | Real-site provider/draft evidence | [Recorded in production-readiness notes](docs/PRODUCTION_READINESS.md) |
 | Live Meta read/insert mode | Requires independent policy/permission and live-composer verification |
 | Full hosting load, independent security review, owner sign-off | Follow [remaining production gates](docs/PRODUCTION_READINESS.md) |
@@ -110,7 +113,7 @@ python3 scripts/check_docs.py
 python3 scripts/check_tokens.py
 ```
 
-WordPress integration/E2E tests require an isolated test installation. See the [CI workflow](.github/workflows/ci.yml), [tests](tests/) and [developer guidance](CLAUDE.md). Never run test fixtures against a live shop.
+WordPress integration/E2E tests require an isolated test installation. See the [CI workflow](../.github/workflows/inbox-ci.yml), [tests](tests/) and [developer guidance](CLAUDE.md). Never run test fixtures against a live shop.
 
 ## Documentation
 

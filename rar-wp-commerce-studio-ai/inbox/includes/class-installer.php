@@ -335,8 +335,16 @@ class Installer {
 		}
 	}
 
+	/** True while the old separate plugin is being deleted. Its data now belongs to this module. */
+	public static function is_old_plugin_uninstall() {
+		return defined( 'WP_UNINSTALL_PLUGIN' ) && 'rar-inbox-ai-assist.php' === basename( (string) WP_UNINSTALL_PLUGIN );
+	}
+
 	/** Drop everything (uninstall with "delete data" enabled). */
 	public static function drop_all() {
+		if ( self::is_old_plugin_uninstall() ) {
+			return;
+		}
 		global $wpdb;
 		foreach ( Db::TABLES as $short ) {
 			$wpdb->query( 'DROP TABLE IF EXISTS ' . Db::t( $short ) ); // phpcs:ignore

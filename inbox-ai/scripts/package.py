@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Build release ZIPs: the WordPress plugin, the Chrome extension, and SHA256SUMS.
+"""Build the Chrome extension ZIP and its SHA-256 file.
 
 Usage: python3 scripts/package.py [--out dist]
 
-- Plugin ZIP has the folder rar-inbox-ai-assist/ at its root (WordPress "Upload Plugin").
+- The WordPress side is part of the RAR Commerce AI plugin ZIP (.github/workflows/plugin-ci.yml).
 - Extension ZIP has manifest.json at its root (unzip, then Chrome "Load unpacked").
-- Versions in the plugin header, RAR_IAA_VERSION, manifest.json, lib/api.js and CHANGELOG.md
+- Versions in RAR_IAA_VERSION, manifest.json, lib/api.js and CHANGELOG.md
   must agree, otherwise the build stops.
 - Refuses to package files that look like secrets (*.pem, *.key, wp-config.php, .env).
 """
@@ -19,16 +19,15 @@ import time
 import zipfile
 
 root = Path(__file__).resolve().parents[1]
-plugin_dir = root / 'plugin' / 'rar-inbox-ai-assist'
+module_dir = root.parent / 'rar-wp-commerce-studio-ai' / 'inbox'
 ext_dir = root / 'extension'
 FORBIDDEN = re.compile(r'(\.pem|\.key|\.env|wp-config\.php|\.DS_Store|\.zip)$', re.I)
 SECRET_TEXT = re.compile(r'(sk-ant-[A-Za-z0-9_-]{10,}|sk-[A-Za-z0-9]{32,}|iaa_[a-z0-9]{8}_[A-Za-z0-9]{40}|-----BEGIN [A-Z ]*PRIVATE KEY-----)')
 
 
 def versions():
-    main = (plugin_dir / 'rar-inbox-ai-assist.php').read_text(encoding='utf-8')
+    main = (module_dir / 'module.php').read_text(encoding='utf-8')
     found = {
-        'plugin header': re.search(r'^\s*\*\s*Version:\s*([0-9.]+)', main, re.M).group(1),
         'RAR_IAA_VERSION': re.search(r"RAR_IAA_VERSION',\s*'([0-9.]+)'", main).group(1),
         'manifest.json': json.loads((ext_dir / 'manifest.json').read_text(encoding='utf-8'))['version'],
         'lib/api.js': re.search(r"VERSION = '([0-9.]+)'", (ext_dir / 'lib' / 'api.js').read_text(encoding='utf-8')).group(1),
@@ -74,7 +73,6 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     v = versions()
     targets = [
-        (out / f'rar-inbox-ai-assist-{v}.zip', plugin_dir, 'rar-inbox-ai-assist/'),
         (out / f'rar-inbox-ai-assist-extension-{v}.zip', ext_dir, ''),
     ]
     sums = []
@@ -83,7 +81,7 @@ def main():
         digest = hashlib.sha256(zip_path.read_bytes()).hexdigest()
         sums.append(f'{digest}  {zip_path.name}')
         print(f'{zip_path.name}: {n} files, {zip_path.stat().st_size} bytes')
-    (out / 'SHA256SUMS').write_text('\n'.join(sums) + '\n', encoding='utf-8')
+    (out / f'rar-inbox-ai-assist-extension-{v}.zip.sha256').write_text('\n'.join(sums) + '\n', encoding='utf-8')
     print('\n'.join(sums))
 
 

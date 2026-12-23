@@ -1,5 +1,7 @@
 # Installation guide — RAR Inbox AI Assist 1.0.0
 
+> **Moved:** the WordPress side is now the Inbox AI module of [RAR Commerce AI](../../README.md) (`rar-wp-commerce-studio-ai/inbox`). This folder holds the Chrome extension, documents and tests. Where older text says to install the separate `rar-inbox-ai-assist` plugin, install RAR Commerce AI instead.
+
 For any business in Bangladesh that answers customers and dealers in **Meta Business Suite** (Facebook/Instagram inbox) and runs a **WordPress** site, with or without WooCommerce. Nothing here sends a Messenger message: staff always press Send in Meta themselves.
 
 Before using it on a live store, work through [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md).
@@ -23,7 +25,7 @@ Take a files + database backup in your hosting panel (Hostinger: hPanel → Webs
 
 ## 3. Install or update the WordPress plugin
 
-1. wp-admin → Plugins → Add New → **Upload Plugin** → choose `rar-inbox-ai-assist-1.0.0.zip` → Install → **Activate**.
+1. wp-admin → Plugins → Add New → **Upload Plugin** → choose `rar-wp-commerce-studio-ai.zip` → Install → **Activate**.
    *Updating from 0.x:* choose **Replace current with uploaded**. Data and settings are kept; the database upgrades itself.
 2. The Plugins screen now shows **Dashboard | Settings** next to Deactivate.
 3. **Settings → Replies:** the *Business name* is taken from your site title unless you type one. *Public prices* is already ON when WooCommerce is active (customers may hear the website price); turn it off if your shop prices are not public.

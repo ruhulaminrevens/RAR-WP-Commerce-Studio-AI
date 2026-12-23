@@ -1,12 +1,18 @@
-name: CI
+name: Inbox AI CI
 on:
   push:
+    branches: [main]
   pull_request:
+    branches: [main]
 permissions:
   contents: read
 concurrency:
-  group: ci-${{ github.ref }}
+  group: inbox-ci-${{ github.ref }}
   cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: inbox-ai
 
 jobs:
   static:
@@ -30,7 +36,7 @@ jobs:
           clone /tmp/phpcompat https://github.com/PHPCompatibility/PHPCompatibility.git 4b1ac835da9b71a6ac3bc70ff903638187f33674
           clone /tmp/phpcsutils https://github.com/PHPCSStandards/PHPCSUtils.git 33a13f5bdc00d46cd9ff2ee3f1f0b8078c5c20a1
           php /tmp/phpcs/bin/phpcs --config-set installed_paths /tmp/phpcompat,/tmp/phpcsutils
-          php /tmp/phpcs/bin/phpcs --standard=PHPCompatibility --runtime-set testVersion 7.4-8.4 --extensions=php -q plugin
+          php /tmp/phpcs/bin/phpcs --standard=PHPCompatibility --runtime-set testVersion 7.4-8.4 --extensions=php -q ../rar-wp-commerce-studio-ai/inbox
 
   php-lint:
     name: php -l (PHP ${{ matrix.php }})
@@ -44,7 +50,7 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           tools: none
-      - run: find plugin -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: find ../rar-wp-commerce-studio-ai/inbox -name '*.php' -print0 | xargs -0 -n1 php -l
 
   extension-unit:
     name: Extension unit tests
@@ -129,7 +135,7 @@ jobs:
           IAA_E2E_ORIGIN=http://127.0.0.1:8899 IAA_E2E_DOCROOT=/tmp/wp WP_LOAD=/tmp/wp/wp-load.php node tests/e2e/run.mjs 2>&1 | tee /tmp/e2e.log
       - name: No PHP warnings from the plugin
         run: |
-          if grep -E "PHP (Fatal|Warning|Notice|Deprecated).*rar-inbox-ai-assist" /tmp/wp/debug.log; then exit 1; fi
+          if grep -E "PHP (Fatal|Warning|Notice|Deprecated).*rar-wp-commerce-studio-ai" /tmp/wp/debug.log; then exit 1; fi
       - name: Logs as annotations on failure
         if: failure()
         run: |
@@ -139,14 +145,3 @@ jobs:
           note "PHP server log (tail)" /tmp/server.log
           note "WP debug.log (tail)" /tmp/wp/debug.log
 
-  package:
-    name: Build release ZIPs
-    needs: [static, php-lint, extension-unit, plugin]
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - run: python3 scripts/package.py --out dist
-      - uses: actions/upload-artifact@v4
-        with:
-          name: rar-inbox-ai-assist-build
-          path: dist/
