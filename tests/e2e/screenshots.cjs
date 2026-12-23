@@ -118,7 +118,7 @@ const CLEAN = '.notice, .error, div.updated, .update-nag, .rss-toasts { display:
 	await page.goto(admin('settings'), { waitUntil: 'networkidle' });
 	await shot('12-settings');
 	await page.goto(BASE + '/wp-admin/plugins.php', { waitUntil: 'networkidle' });
-	const row = page.locator('tr[data-slug="rar-wp-commerce-studio-ai"]');
+	const row = page.locator('tr[data-slug="rar-commerce-ai"]');
 	await page.addStyleTag({ content: CLEAN });
 	if (await row.count()) {
 		await row.screenshot({ path: path.join(OUT, '13-plugin-row-links.jpg'), type: 'jpeg', quality: 85 });

@@ -11,6 +11,22 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 $rar_studio_settings = get_option( 'rar_studio_settings_v1', array() );
 $rar_studio_delete   = is_array( $rar_studio_settings ) && ! empty( $rar_studio_settings['general']['delete_on_uninstall'] );
 
+/*
+ * Inbox AI has its own switch: Inbox AI → Settings → "Delete all data on uninstall".
+ * Its data is left alone while the former separate plugin is still installed.
+ */
+if ( ! file_exists( WP_PLUGIN_DIR . '/rar-inbox-ai-assist/rar-inbox-ai-assist.php' ) ) {
+	if ( ! defined( 'RAR_IAA_VERSION' ) ) {
+		require_once __DIR__ . '/inbox/module.php';
+	}
+	$rar_iaa_settings = get_option( 'rar_iaa_settings', array() );
+	wp_clear_scheduled_hook( 'rar_iaa_daily_maintenance' );
+	if ( is_array( $rar_iaa_settings ) && ! empty( $rar_iaa_settings['delete_data_on_uninstall'] ) ) {
+		RarIaa\Capabilities::remove_all();
+		RarIaa\Installer::drop_all();
+	}
+}
+
 wp_clear_scheduled_hook( 'rar_studio_bulk_tick' );
 wp_clear_scheduled_hook( 'rar_studio_daily' );
 

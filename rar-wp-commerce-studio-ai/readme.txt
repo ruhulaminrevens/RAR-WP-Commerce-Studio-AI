@@ -1,10 +1,10 @@
-=== RAR WP Commerce Studio AI ===
+=== RAR Commerce AI ===
 Contributors: ruhulaminrevens
 Tags: woocommerce, seo, ai, product images, bulk edit
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,7 @@ Commerce Studio adds one workspace to wp-admin for the everyday catalog work of 
 * **SEO Studio** – checks, live Google-style preview, keyphrase placement, heading outline, readability. Works with Yoast SEO, Rank Math and SEOPress.
 * **Bulk Manager** – background queue for hundreds of items in small batches: pause, resume, retry, cancel, CSV report, apply all clean suggestions, roll back a whole job.
 * **AI Providers** – OpenAI, Google Gemini and Anthropic Claude behind one switch that is OFF by default, with encrypted keys, connection test, model list, daily/minute limits, monthly budget, cost estimates and usage history.
+* **Inbox AI** – fact-checked reply suggestions for staff who answer customers in Meta Business Suite (approved answers, website prices, dealer tiers, masking, budget limits), used through a Chrome extension. It never sends a message.
 * **Subscription workflow** – use ChatGPT Plus/Pro, Gemini or Claude Pro/Max in their own apps: copy a prompt, paste the answer back. No API key, no extra bill.
 * **Fact guard** – numbers, sizes, certifications, health claims, guarantees and prices that are not in your own product data are flagged and need explicit confirmation before they can be applied.
 
@@ -48,6 +49,9 @@ Yes. Every applied change keeps the previous value. Roll back one change, a sele
 No. Product pixels are only resized and moved. The optional AI background scene generates the backdrop only; the real product photo is placed on top unchanged.
 
 == Changelog ==
+
+= 2.0.0 =
+RAR Inbox AI Assist is now built in as Inbox AI. Its data, tokens and Chrome extension keep working. Deactivate the old separate plugin when the notice asks.
 
 = 1.0.0 =
 Major upgrade of 0.1.1 (same slug, settings migrated): seven studios, REST-driven premium dark/light UI, drafts with rollback, fact guard, image pipeline, bulk queue, three AI providers with limits and budgets, activity log, migration of 0.1.x restore points. See CHANGELOG.md.

@@ -115,6 +115,8 @@ jobs:
           wp config set WP_DEBUG true --raw
           wp core install --url=http://127.0.0.1:8890 --title="Studio CI Shop" --admin_user=admin --admin_password=admin123 --admin_email=ci@example.com --skip-email
           if [ "${{ matrix.wc }}" = "latest" ]; then wp plugin install woocommerce --activate --quiet; else wp plugin install woocommerce --version=${{ matrix.wc }} --activate --quiet; fi
+          # Otherwise WooCommerce's setup-wizard redirect ends the next "wp plugin" command (WP-CLI 3).
+          wp transient delete _wc_activation_redirect || true
           # Real Yoast SEO, so SEO fields are written through a real SEO plugin.
           if [ "${{ matrix.yoast }}" = "latest" ]; then wp plugin install wordpress-seo --activate --quiet; else wp plugin install wordpress-seo --version=${{ matrix.yoast }} --activate --quiet; fi
           ln -s "$GITHUB_WORKSPACE/$PLUGIN" wp-content/plugins/$PLUGIN
@@ -171,6 +173,7 @@ jobs:
           wp config set WP_ENVIRONMENT_TYPE local
           wp core install --url=http://127.0.0.1:8890 --title="Studio CI Shop" --admin_user=admin --admin_password=admin123 --admin_email=ci@example.com --skip-email
           wp plugin install woocommerce --activate --quiet
+          wp transient delete _wc_activation_redirect || true
           wp plugin install wordpress-seo --activate --quiet
           wp eval 'if ( class_exists( "WPSEO_Options" ) ) { WPSEO_Options::set( "should_redirect_after_install_free", false ); }' || true
           ln -s "$GITHUB_WORKSPACE/$PLUGIN" wp-content/plugins/$PLUGIN
@@ -229,12 +232,17 @@ jobs:
           ! unzip -l "$PLUGIN.zip" | grep -E ' (tests|docs)/'
           sha256sum "$PLUGIN.zip" > "$PLUGIN.zip.sha256"
           cat "$PLUGIN.zip.sha256"
+          unzip -l "$PLUGIN.zip" | grep -q "$PLUGIN/inbox/module.php"
+      - name: Build the Inbox AI Chrome extension ZIP
+        run: python3 inbox-ai/scripts/package.py --out .
       - uses: actions/upload-artifact@v4
         with:
           name: plugin-zip
           path: |
             ${{ env.PLUGIN }}.zip
             ${{ env.PLUGIN }}.zip.sha256
+            rar-inbox-ai-assist-extension-*.zip
+            rar-inbox-ai-assist-extension-*.zip.sha256
           if-no-files-found: error
 
   release:
@@ -263,9 +271,9 @@ jobs:
           sha256sum -c "$PLUGIN.zip.sha256"
           NOTES="docs/RELEASE_NOTES_v$VERSION.md"
           [ -f "$NOTES" ] || NOTES=CHANGELOG.md
-          gh release create "$TAG" "$PLUGIN.zip" "$PLUGIN.zip.sha256" \
+          gh release create "$TAG" "$PLUGIN.zip" "$PLUGIN.zip.sha256" rar-inbox-ai-assist-extension-*.zip rar-inbox-ai-assist-extension-*.zip.sha256 \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
-            --title "RAR WP Commerce Studio AI $TAG" \
+            --title "RAR Commerce AI $TAG" \
             --notes-file "$NOTES" \
             --latest

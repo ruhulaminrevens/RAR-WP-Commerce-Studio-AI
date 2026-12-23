@@ -1,4 +1,4 @@
-# RAR WP Commerce Studio AI
+# RAR Commerce AI
 
 [![Latest release](https://img.shields.io/github/v/release/ruhulaminrevens/RAR-WP-Commerce-Studio-AI?label=release&color=1f9d74)](https://github.com/ruhulaminrevens/RAR-WP-Commerce-Studio-AI/releases/latest)
 [![CI](https://github.com/ruhulaminrevens/RAR-WP-Commerce-Studio-AI/actions/workflows/plugin-ci.yml/badge.svg)](https://github.com/ruhulaminrevens/RAR-WP-Commerce-Studio-AI/actions/workflows/plugin-ci.yml)
@@ -9,10 +9,12 @@
 
 WooCommerce ও WordPress-এর জন্য **free-first AI studio** — product content, SEO, product image standardisation এবং bulk কাজ এক জায়গা থেকে। প্রতিটি পরিবর্তন আগে preview, তারপর আপনার approval, এবং সবসময় rollback করা যায়।
 
+**Version 2.0.0** থেকে এই এক plugin-এ দুটি অংশ: **Commerce Studio** (product content, SEO, image, bulk) এবং **Inbox AI** (আগের আলাদা plugin RAR Inbox AI Assist: Meta inbox staff-দের জন্য fact-checked reply suggestion)।
+
 A free-first studio for WooCommerce and WordPress. GPT, Gemini and Claude are optional and **OFF by default**.
 
 <p align="center">
-  <a href="https://github.com/ruhulaminrevens/RAR-WP-Commerce-Studio-AI/releases/latest/download/rar-wp-commerce-studio-ai.zip"><b>⬇ Download plugin ZIP — latest (v1.0.0)</b></a>
+  <a href="https://github.com/ruhulaminrevens/RAR-WP-Commerce-Studio-AI/releases/latest/download/rar-wp-commerce-studio-ai.zip"><b>⬇ Download plugin ZIP — latest (v2.0.0)</b></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/ruhulaminrevens/RAR-WP-Commerce-Studio-AI/releases/latest/download/rar-wp-commerce-studio-ai.zip.sha256">SHA-256</a>
   &nbsp;·&nbsp;
@@ -33,6 +35,7 @@ A free-first studio for WooCommerce and WordPress. GPT, Gemini and Claude are op
 | **SEO Studio** | Checks, Google-style preview, keyphrase placement, headings, readability — **Yoast SEO, Rank Math, SEOPress** | ✅ Free |
 | **Bulk Manager** | Hundreds of items in small background batches: pause, resume, retry, cancel, CSV report, apply all / roll back all | ✅ Free + optional AI |
 | **AI Providers** | OpenAI, Google Gemini, Anthropic Claude — one master switch, encrypted keys, limits, monthly budget, usage history | 💰 Pay per use, OFF by default |
+| **Inbox AI** | Meta Business Suite inbox-এর reply suggestion: approved answers, website price, dealer tier, masking, budget। কোনো message নিজে পাঠায় না। Chrome extension ও guide: [inbox-ai/](inbox-ai/README.md) | ✅ Free tier বা paid AI |
 | **Subscription mode** | ChatGPT Plus/Pro, Gemini, Claude Pro/Max-এর app-এ prompt copy → উত্তর paste | ✅ No API bill |
 
 Dashboard-এ catalog health score (thin content, missing meta / alt / image, duplicate ও near-duplicate products) এবং one-click "Fix in bulk"।
@@ -62,6 +65,12 @@ Dashboard-এ catalog health score (thin content, missing meta / alt / image, du
 Upgrade from 0.1.x: settings, saved SEO restore points and image restore points are migrated into the new history; the AI switch is forced OFF after upgrade.
 
 Full guide: **[docs/INSTALL-AND-DEPLOY.md](docs/INSTALL-AND-DEPLOY.md)** (staging → live, rollback, emergency stop).
+
+### RAR Inbox AI Assist থেকে upgrade
+
+1. এই plugin update করুন। পুরনো আলাদা plugin active থাকলে সেটাই চলতে থাকে, আর একটি notice দেখা যায়।
+2. Notice-এর **Deactivate old plugin** চাপুন। Answers, prices, tokens, API keys ও Chrome extension আগের মতোই কাজ করবে।
+3. সব ঠিক থাকলে পুরনো plugin delete করতে পারেন; data মুছবে না।
 
 ## Free vs paid AI
 
@@ -97,8 +106,8 @@ Phone, light theme, settings and more: **[docs/USER-GUIDE.md](docs/USER-GUIDE.md
 
 | | Supported |
 | --- | --- |
-| WordPress | 6.4 or newer (tested 7.1) |
-| WooCommerce | 8.0 or newer (tested 11.2), HPOS on or off. Content/SEO/Image tools also work without WooCommerce |
+| WordPress | 6.4 or newer (tested 7.2) |
+| WooCommerce | 8.0 or newer (tested 11.4), HPOS on or off. Content/SEO/Image tools also work without WooCommerce |
 | PHP | 7.4 – 8.4 (PHPCompatibility clean up to 8.5); GD required, Imagick optional |
 | SEO plugins | Yoast SEO, Rank Math, SEOPress (filter `rar_studio_seo_adapters` for others) |
 | Builders / themes | Elementor pages are analysed, never rewritten; scoped CSS works beside Woodmart and wp-admin |
@@ -124,7 +133,7 @@ GitHub Actions repeats everything on MariaDB with real Yoast SEO — from the ol
 - [User guide (বাংলা + English)](docs/USER-GUIDE.md)
 - [AI providers, costs & limits](docs/AI-PROVIDERS.md)
 - [Security](SECURITY.md) · [Testing](docs/TESTING.md) · [Roadmap](docs/ROADMAP.md)
-- [Changelog](CHANGELOG.md) · [Release notes v1.0.0](docs/RELEASE_NOTES_v1.0.0.md)
+- [Changelog](CHANGELOG.md) · [Release notes v2.0.0](docs/RELEASE_NOTES_v2.0.0.md)
 
 ## Developers
 
